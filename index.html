@@ -3,12 +3,14 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Conference paper: Bridge Deck Repairs</title>
+  <title>Caught in its own downwash: reducing the risk of vortex ring state in helicopters</title>
 
-  <!-- style for tables -->
   <style>
+    body, h1, h2, h3, p, td, th, a, button, div {
+      font-family: "Agency FB", Arial, sans-serif;
+    
     table {
-      font-family: agency fb, sans-serif;
+      font-family: arial, sans-serif;
       border-collapse: collapse;
       width: 30%;
     }
@@ -27,9 +29,22 @@
       margin-left: 250px;
     }
 
+   
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #003366;
+    }
+
+    
+    #word-count {
+      font-weight: bold;
+      margin: 10px 0;
+    }
   </style>
 </head>
 
@@ -40,18 +55,21 @@
   <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
   <h2>Student URN: 7006544</h2>
   <hr>
-  <h2 style="font-family:agency fb;"><b>Conference paper: Bridge Deck Repairs</b></h2>
+  <h2 style="font-family:calibri;"><b>Conference paper: Caught in its own downwash: reducing the risk of vortex ring state in helicopters</b></h2>
   <hr>
 
-  <!-- Time stamp -->
+  
   <div id="last-updated">Loading last update time...</div>
 
-  <!-- Verify Button -->
+  
   <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
       Verify Last Modified Time
   </button>
 
-  <!-- table of contents -->
+  
+  <p id="word-count">Counting words...</p>
+
+ 
   <table>
     <tr>
       <th><h3>Table of contents</h3></th>
@@ -73,27 +91,44 @@
     </tr>
   </table>
 
-  <!-- Article sections -->
+  
   <h3 id="Abstract">Abstract</h3>
   <p>Write your abstract here (150 words max).</p>
 
-  <h3 id="Introduction">Introduction</h3>
-  <p>Write your introduction here.</p>
+  
+  <div id="article-body">
 
-  <h3 id="Analysis-and-discussion">Analysis and discussion</h3>
-  <p>Write your main body here.</p>
+    <h3 id="Introduction">Introduction</h3>
+    <p>Write your introduction here.</p>
 
-  <h3 id="Conclusion">Conclusion</h3>
-  <p>Write your conclusion here.</p>
+    <h3 id="Analysis-and-discussion">Analysis and discussion</h3>
+    <p>Write your main body here, including Figure 1 and Table 2.</p>
 
+    <h3 id="Conclusion">Conclusion</h3>
+    <p>Write your conclusion here.</p>
+
+  </div>
+ 
   <h3 id="References">References</h3>
   <p>Add your references here.</p>
 
-  <!-- Time stamp script -->
+  
+  <script>
+      function countWords() {
+          const text = document.getElementById('article-body').innerText;
+          const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+          document.getElementById('word-count').innerText =
+              'Word count (introduction, main body and conclusion): ' + words.length;
+      }
+
+      window.addEventListener('load', countWords);
+  </script>
+
+  
   <script>
       async function getLastUpdatedTime() {
-          const username = 'FEPSFY7006544';
-          const repo = 'FEPSFY7006544';
+          const username = 'YOUR-GITHUB-USERNAME';
+          const repo = 'YOUR-REPOSITORY-NAME';
 
           const url = `https://api.github.com/repos/${username}/${repo}/commits`;
 
@@ -113,7 +148,7 @@
               if (commits && commits.length > 0) {
                   const lastCommitDate = new Date(commits[0].commit.committer.date);
 
-                  // Displaying the time on load
+                  
                   document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
               } else {
                   document.getElementById('last-updated').innerText = 'No commits found in the repository.';
@@ -124,14 +159,14 @@
           }
       }
 
-      // Function to verify the last update time by re-fetching it from the API
+      
       async function verifyLastUpdatedTime() {
           document.getElementById('last-updated').innerText = 'Verifying...';
           await getLastUpdatedTime();
           alert("Last modified time has been successfully verified from GitHub API.");
       }
 
-      // Initial load to display the time on page load
+      
       window.onload = getLastUpdatedTime;
   </script>
 
